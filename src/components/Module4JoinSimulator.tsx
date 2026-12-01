@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { JOIN_CLIENTES, JOIN_VENTAS } from '../data/springfieldData';
@@ -296,7 +296,7 @@ function JoinAnimationCard({
           }`}
         >
           <Play className="w-3 h-3" />
-          {isActiveInSimulator ? 'Activo arriba' : `Probar ${meta.shortLabel}`}
+          {isActiveInSimulator ? 'Activo abajo' : `Probar ${meta.shortLabel}`}
         </button>
       </div>
     </div>
@@ -308,6 +308,7 @@ export function Module4JoinSimulator({ onComplete, isCompleted }: Module4JoinSim
   const [testedTypes, setTestedTypes] = useState<JoinType[]>(['FULL']);
   const [challengeAnswer, setChallengeAnswer] = useState<JoinType | null>(null);
   const [showProsCons, setShowProsCons] = useState<boolean>(true);
+  const simulatorRef = useRef<HTMLDivElement | null>(null);
 
   function handleSelectJoin(type: JoinType) {
     setJoinType(type);
@@ -318,7 +319,7 @@ export function Module4JoinSimulator({ onComplete, isCompleted }: Module4JoinSim
 
   function handleSelectFromCard(type: JoinType) {
     handleSelectJoin(type);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    simulatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   const joinedRows = useMemo<JoinedRow[]>(() => {
@@ -410,10 +411,39 @@ export function Module4JoinSimulator({ onComplete, isCompleted }: Module4JoinSim
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
           Unimos <strong className="text-[#0F2942]">VENTAS</strong> (izquierda) con{' '}
           <strong className="text-[#0F2942]">CLIENTES</strong> (derecha) mediante{' '}
-          <span className="font-mono font-bold text-[#B45309]">ID_CLIENTE</span>. Cambiá el tipo de unión para ver qué
-          ocurre con <strong className="font-mono">V-003 (ID 99)</strong> y <strong className="font-mono">Carla (ID 3)</strong>.
+          <span className="font-mono font-bold text-[#B45309]">ID_CLIENTE</span>. Primero observá en las tarjetas cómo
+          actúa cada tipo de unión y luego probalo en las tablas interactivas.
         </p>
+      </div>
 
+      {/* PARTE SUPERIOR: Tarjetas animadas de cada tipo de unión */}
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-xl font-bold text-[#0F2942]">
+            Tipos de JOIN y su animación paso a paso
+          </h2>
+          <p className="text-sm text-slate-700">
+            Observá cómo viajan las filas coincidentes (<span className="font-mono font-semibold">ID 1</span> y{' '}
+            <span className="font-mono font-semibold">ID 2</span>) y qué sucede con los registros sin pareja (
+            <span className="font-mono font-semibold">V-003</span> y{' '}
+            <span className="font-mono font-semibold">Carla</span>).
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {(['INNER', 'LEFT', 'RIGHT', 'FULL'] as JoinType[]).map((type) => (
+            <JoinAnimationCard
+              key={type}
+              type={type}
+              isActiveInSimulator={joinType === type}
+              onSelectForSimulator={handleSelectFromCard}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* CENTRO DE LA PANTALLA: Selector + Las dos tablas principales lado a lado */}
+      <div ref={simulatorRef} className="max-w-5xl mx-auto space-y-6 pt-4 border-t border-slate-200 scroll-mt-20">
         {/* Selector segmentado de JOIN centrado + botón Warning Pros/Contras */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <div className="inline-flex flex-wrap justify-center p-1 bg-slate-200/80 rounded-lg gap-1">
@@ -447,10 +477,7 @@ export function Module4JoinSimulator({ onComplete, isCompleted }: Module4JoinSim
             <span>Pros y contras en Tableau</span>
           </button>
         </div>
-      </div>
 
-      {/* CENTRO DE LA PANTALLA: Las dos tablas principales lado a lado */}
-      <div className="max-w-5xl mx-auto space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
           {/* Tabla Izquierda: VENTAS */}
           <div className="md:col-span-5 bg-white border-2 border-slate-300 rounded-xl overflow-hidden shadow-xs">
@@ -777,32 +804,6 @@ export function Module4JoinSimulator({ onComplete, isCompleted }: Module4JoinSim
         )}
       </div>
 
-      {/* PARTE INFERIOR: Animaciones visuales de cada tipo de unión */}
-      <div className="space-y-4 pt-4 border-t border-slate-200">
-        <div className="space-y-1">
-          <h3 className="text-xl font-bold text-[#0F2942]">
-            Animación paso a paso de cada tipo de JOIN
-          </h3>
-          <p className="text-sm text-slate-700">
-            Observá cómo viajan las filas coincidentes (<span className="font-mono font-semibold">ID 1</span> y{' '}
-            <span className="font-mono font-semibold">ID 2</span>) y qué sucede con los registros sin pareja (
-            <span className="font-mono font-semibold">V-003</span> y{' '}
-            <span className="font-mono font-semibold">Carla</span>) en cada unión.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {(['INNER', 'LEFT', 'RIGHT', 'FULL'] as JoinType[]).map((type) => (
-            <JoinAnimationCard
-              key={type}
-              type={type}
-              isActiveInSimulator={joinType === type}
-              onSelectForSimulator={handleSelectFromCard}
-            />
-          ))}
-        </div>
-      </div>
-
       {/* Desafío final */}
       <div className="bg-white border border-slate-300 rounded-xl p-6 space-y-4">
         <div className="space-y-1">
@@ -850,7 +851,7 @@ export function Module4JoinSimulator({ onComplete, isCompleted }: Module4JoinSim
 
         {challengeAnswer && challengeAnswer !== 'LEFT' && (
           <p className="text-sm font-medium text-[#DC2626]">
-            Probá ese tipo de unión arriba en el simulador: fijate si conserva la venta V-003 y si excluye a Carla.
+            Probá ese tipo de unión en el simulador: fijate si conserva la venta V-003 y si excluye a Carla.
           </p>
         )}
       </div>
