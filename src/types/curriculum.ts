@@ -1,4 +1,4 @@
-export type ModuleId = 'module1' | 'module2' | 'module3' | 'module4';
+export type ModuleId = 'module1' | 'module2' | 'module3' | 'module4' | 'module5';
 
 export type FlatColumnKey =
   | 'fecha'

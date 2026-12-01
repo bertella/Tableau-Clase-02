@@ -13,6 +13,7 @@ const MODULES: { id: ModuleId; shortLabel: string }[] = [
   { id: 'module2', shortLabel: 'Modelo relacional' },
   { id: 'module3', shortLabel: 'Relaciones' },
   { id: 'module4', shortLabel: 'Simulador JOIN' },
+  { id: 'module5', shortLabel: 'Dim. y medidas' },
 ];
 
 export function TopBar({
@@ -22,12 +23,12 @@ export function TopBar({
   onPrimaryAction,
 }: TopBarProps) {
   const activeIndex = MODULES.findIndex((m) => m.id === activeModule);
-  const progressPercent = Math.round(((completedModules.length) / MODULES.length) * 100);
-  const isLastModule = activeModule === 'module4';
+  const progressPercent = Math.round((completedModules.length / MODULES.length) * 100);
+  const isLastModule = activeModule === 'module5';
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-6">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
@@ -37,10 +38,10 @@ export function TopBar({
           Tableau · Clase 02
         </button>
 
-        {/* Zone 2: 4 concise single-line nav links */}
+        {/* Zone 2: 5 concise single-line nav links */}
         <nav
           aria-label="Módulos del curso"
-          className="hidden md:flex items-center gap-6 text-sm font-medium"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium"
         >
           {MODULES.map((mod, idx) => {
             const isActive = mod.id === activeModule;
@@ -84,8 +85,8 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Mobile horizontal module strip */}
-      <div className="flex md:hidden border-t border-slate-100 overflow-x-auto px-4 gap-4">
+      {/* Tablet/Mobile horizontal module strip */}
+      <div className="flex lg:hidden border-t border-slate-100 overflow-x-auto px-4 gap-4">
         {MODULES.map((mod, idx) => {
           const isActive = mod.id === activeModule;
           const isDone = completedModules.includes(mod.id);
@@ -97,7 +98,7 @@ export function TopBar({
               className={`py-2.5 text-xs font-medium inline-flex items-center gap-1 whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                 isActive
                   ? 'border-[#2563EB] text-[#0F2942] font-semibold'
-                  : 'border-transparent text-slate-500'
+                  : 'border-transparent text-slate-600'
               }`}
             >
               <span className="font-mono tabular-nums">0{idx + 1}</span>

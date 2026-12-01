@@ -15,14 +15,20 @@ const Module3TableauRelationships = lazy(() =>
 const Module4JoinSimulator = lazy(() =>
   import('./components/Module4JoinSimulator').then((m) => ({ default: m.Module4JoinSimulator }))
 );
+const Module5DimensionsMeasures = lazy(() =>
+  import('./components/Module5DimensionsMeasures').then((m) => ({
+    default: m.Module5DimensionsMeasures,
+  }))
+);
 
-const MODULE_ORDER: ModuleId[] = ['module1', 'module2', 'module3', 'module4'];
+const MODULE_ORDER: ModuleId[] = ['module1', 'module2', 'module3', 'module4', 'module5'];
 
 const MODULE_PATHS: Record<ModuleId, string> = {
   module1: '/tablas-planas',
   module2: '/modelo-relacional',
   module3: '/relaciones',
   module4: '/simulador-join',
+  module5: '/dimensiones-y-medidas',
 };
 
 function getModuleFromPathname(pathname: string): ModuleId {
@@ -63,7 +69,7 @@ export default function App() {
   }
 
   function handlePrimaryAction() {
-    if (activeModule === 'module4') {
+    if (activeModule === 'module5') {
       goToModule('module1');
     } else {
       const next = MODULE_ORDER[currentIdx + 1];
@@ -110,6 +116,12 @@ export default function App() {
             <Module4JoinSimulator
               onComplete={() => markCompleted('module4')}
               isCompleted={completedModules.includes('module4')}
+            />
+          )}
+          {activeModule === 'module5' && (
+            <Module5DimensionsMeasures
+              onComplete={() => markCompleted('module5')}
+              isCompleted={completedModules.includes('module5')}
             />
           )}
         </Suspense>
