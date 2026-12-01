@@ -1,0 +1,6 @@
+{
+  "name": "Tableau Clase 02 — Modelo Relacional y JOIN",
+  "description": "Aplicación educativa interactiva para aprender por qué fallan las tablas planas, cómo funciona el modelo relacional y cómo operar con JOIN en Tableau.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
